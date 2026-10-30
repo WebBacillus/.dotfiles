@@ -2,8 +2,6 @@
 
 # Called by hypridle for every session lock, including idle and manual locks.
 hyprctl switchxkblayout all 0
-pidof hyprlock >/dev/null && exit 0
-
 hyprlock &
 lock_pid=$!
 
