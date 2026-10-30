@@ -280,6 +280,7 @@ ttf-fira-code
 ttf-jetbrains-mono
 ttf-jetbrains-mono-nerd
 ttf-liberation
+ttf-material-symbols-variable
 ttf-meslo-nerd
 ttf-opensans
 tumbler
