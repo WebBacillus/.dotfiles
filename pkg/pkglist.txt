@@ -231,6 +231,7 @@ python-pyquery
 python-requests
 python311
 qalculate-gtk
+qbittorrent
 qt5-quickcontrols2
 qt5ct
 qt6-5compat
