@@ -5,6 +5,7 @@ cli-proxy-api-bin
 defuddle
 docker-compose-bin
 doom_ascii
+envycontrol
 gau
 gromit-mpx
 gtk-engine-murrine
