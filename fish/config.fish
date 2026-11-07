@@ -71,3 +71,11 @@ fish_add_path -g "/home/webbacillus/.kimi-code/bin"
 
 # Hermes Agent command
 fish_add_path "$HOME/.local/bin"
+
+# NVIDIA GPU for gaming (force dGPU over Intel iGPU)
+set -gx __NV_PRIME_RENDER_OFFLOAD 1
+set -gx __GLX_VENDOR_LIBRARY_NAME nvidia
+set -gx __VK_LAYER_NV_optimus NVIDIA_only
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/webbacillus/20_areas/hermes/google-cloud-sdk/path.fish.inc' ]; . '/home/webbacillus/20_areas/hermes/google-cloud-sdk/path.fish.inc'; end
