@@ -62,6 +62,7 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(UserScripts .. "/WallpaperEff
 hl.bind("CTRL + ALT + W", hl.dsp.exec_cmd(UserScripts .. "/WallpaperRandom.sh"), { description = "random wallpaper" })
 hl.bind(mainMod .. " + CTRL + O", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle", window = "active" }), { description = "toggle active window opacity" })
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd(scriptsDir .. "/KeyBinds.sh"), { description = "search keybinds" })
+hl.bind("SUPER + slash", hl.dsp.exec_cmd(scriptsDir .. "/KeyBinds.sh"), { description = "show keybind list" })
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(scriptsDir .. "/Animations.sh"), { description = "animations menu" })
 hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(UserScripts .. "/ZshChangeTheme.sh"), { description = "change oh-my-zsh theme" })
 hl.bind("SUPER + space", hl.dsp.exec_cmd(scriptsDir .. "/KeyboardLayout.sh switch"), { description = "switch keyboard layout globally" })
