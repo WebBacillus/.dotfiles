@@ -33,6 +33,12 @@ edit = [
 	{ run = '$EDITOR %s', block = true, for = "unix" },
 	{ run = "%EDITOR% %s", block = true, for = "windows" },
 ]
+wine = [
+	{ run = 'wine %s1', orphan = true, for = "unix", desc = "Run with Wine" },
+]
+image = [
+	{ run = 'xdg-open "$1"', orphan = true, for = "unix", desc = "Open with default image app" },
+]
 
 # play = [
 # 	{ run = 'mpv "$@"', orphan = true, for = "unix" },
@@ -40,6 +46,8 @@ edit = [
 
 [open]
 prepend_rules = [
+	{ mime = "image/*", use = "image" },
+	{ url = "*.exe", use = "wine" },
 	{ url = "*.{html,htm}", use = [ "open", "edit" ] },
 	{ mime = "{text/html,application/xhtml+xml}", use = [ "open", "edit" ] },
 ]
