@@ -37,7 +37,10 @@ wine = [
 	{ run = 'wine %s1', orphan = true, for = "unix", desc = "Run with Wine" },
 ]
 image = [
-	{ run = 'xdg-open "$1"', orphan = true, for = "unix", desc = "Open with default image app" },
+	{ run = 'xdg-open %s1', orphan = true, for = "unix", desc = "Open with default image app" },
+]
+gmail = [
+	{ run = 'brave --new-window "https://mail.google.com/mail/?view=cm&fs=1&to=$(sed -n s/^To:\\s*//p %s1)"', orphan = true, for = "unix", desc = "Compose Gmail to draft recipient" },
 ]
 
 # play = [
@@ -47,6 +50,8 @@ image = [
 [open]
 prepend_rules = [
 	{ mime = "image/*", use = "image" },
+	{ url = "*.{md,markdown}", use = "edit" },
+	{ mime = "message/rfc822", use = [ "edit", "gmail" ] },
 	{ url = "*.exe", use = "wine" },
 	{ url = "*.{html,htm}", use = [ "open", "edit" ] },
 	{ mime = "{text/html,application/xhtml+xml}", use = [ "open", "edit" ] },
