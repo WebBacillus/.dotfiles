@@ -59,6 +59,7 @@ hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.window.move({ direction = "right"
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.pin(), { description = "toggle pin active window" })
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen_state({ internal = 1, client = -1, action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
