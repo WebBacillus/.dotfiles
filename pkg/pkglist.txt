@@ -159,6 +159,7 @@ lsscsi
 lvm2
 man-db
 man-pages
+mangohud
 mdadm
 mediainfo
 meld
