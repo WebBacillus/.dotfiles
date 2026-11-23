@@ -48,6 +48,7 @@ cantarell-fonts
 cava
 chromium
 chwd
+claude-desktop
 cliphist
 cloudflared
 cmake
