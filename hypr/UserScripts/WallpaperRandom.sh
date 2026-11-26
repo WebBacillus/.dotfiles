@@ -6,8 +6,6 @@ PICTURES_DIR="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")"
 wallDIR="$PICTURES_DIR/wallpapers"
 SCRIPTSDIR="$HOME/.config/hypr/scripts"
 
-focused_monitor=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
-
 PICS=($(find -L "${wallDIR}" -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.pnm" -o -name "*.tga" -o -name "*.tiff" -o -name "*.webp" -o -name "*.bmp" -o -name "*.farbfeld" -o -name "*.gif" \)))
 RANDOMPICS=${PICS[ $RANDOM % ${#PICS[@]} ]}
 
@@ -25,7 +23,7 @@ if ! awww query > /dev/null 2>&1; then
 	sleep 1
 fi
 
-awww img -o "$focused_monitor" "${RANDOMPICS}" $AWWW_PARAMS
+awww img "${RANDOMPICS}" $AWWW_PARAMS
 
 "$SCRIPTSDIR/WallustAwww.sh"
 sleep 2

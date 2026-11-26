@@ -137,7 +137,7 @@ apply_image_wallpaper() {
     sleep 1
   fi
 
-  awww img -o "$focused_monitor" "$image_path" $AWWW_PARAMS
+  awww img "$image_path" $AWWW_PARAMS
 
   # Run additional scripts (pass the image path to avoid cache race conditions)
   "$SCRIPTSDIR/WallustAwww.sh" "$image_path"
