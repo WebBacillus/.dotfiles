@@ -262,6 +262,7 @@ solaar
 sops
 steam
 sudo
+sunshine
 swappy
 swaync
 switcheroo-control

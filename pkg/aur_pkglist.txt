@@ -2,6 +2,7 @@ anydesk-bin
 bruno-bin
 chatgpt-desktop
 cli-proxy-api-bin
+cryptomator-bin
 defuddle
 docker-compose-bin
 doom_ascii
