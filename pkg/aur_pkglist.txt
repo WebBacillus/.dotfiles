@@ -12,6 +12,7 @@ gromit-mpx
 gtk-engine-murrine
 gzdoom
 hyprwhspr
+logmein-hamachi
 mateengine
 microsoft-edge-stable-bin
 nbfc-linux
