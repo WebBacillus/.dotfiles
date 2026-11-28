@@ -23,5 +23,6 @@ safeeyes
 sherlock
 tor-browser-bin
 ttf-victor-mono
+tuptime
 wallust
 yadmm
