@@ -295,6 +295,7 @@ unrar
 unzip
 usb_modeswitch
 usbutils
+vesktop-bin
 vim
 vivaldi
 vlc-plugins-all
