@@ -210,6 +210,7 @@ pamixer
 parole
 paru
 pavucontrol
+pear-desktop
 perl
 pika-backup
 piper
