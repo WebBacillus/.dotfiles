@@ -152,6 +152,7 @@ linux-cachyos-lts-nvidia-open
 linux-cachyos-nvidia-open
 linux-firmware
 linux-headers
+localsend
 logrotate
 loupe
 lsb-release
