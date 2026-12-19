@@ -46,6 +46,7 @@ cachyos-wallpapers
 cachyos-zsh-config
 cantarell-fonts
 cava
+chatgpt-desktop
 chromium
 chwd
 claude-desktop
@@ -60,7 +61,6 @@ dbeaver
 device-mapper
 dialog
 diffutils
-discord
 dmidecode
 dmraid
 dnsmasq
