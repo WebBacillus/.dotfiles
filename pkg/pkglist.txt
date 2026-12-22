@@ -57,6 +57,7 @@ cpupower
 cronie
 cryptsetup
 cuda
+cups
 dbeaver
 device-mapper
 dialog
@@ -103,6 +104,7 @@ gst-plugin-pipewire
 gst-plugin-va
 gst-plugins-bad
 gst-plugins-ugly
+gutenprint
 gvfs
 gvfs-mtp
 haveged
@@ -258,6 +260,7 @@ seahorse
 sg3_utils
 shelly
 shotcut
+simple-scan
 slurp
 smartmontools
 sof-firmware
