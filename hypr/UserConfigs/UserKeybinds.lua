@@ -93,8 +93,8 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 -- Reload
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("hyprctl reload"))
 
--- bindd = $mainMod, A, desktop overview, exec, $scriptsDir/OverviewToggle.sh # toggles quickshell or ags overview (tries QS first, falls back to AGS)
---
+-- Disable the default desktop overview shortcut.
+hl.unbind(defaults.main_mod .. " + A")
 
 -- Switch language
 -- hl.unbind("SUPER + space")
