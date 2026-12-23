@@ -5,6 +5,27 @@
 iDIR="$HOME/.config/swaync/icons"
 sDIR="$HOME/.config/hypr/scripts"
 
+# Use explicit IDs: not every notification daemon supports synchronous hints.
+# Serialize each channel so rapid scroll events cannot create separate popups.
+notify_audio() (
+    local channel="$1"
+    shift
+    local state_dir="${XDG_RUNTIME_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}}/hypr-audio-notifications"
+    mkdir -p "$state_dir" || exit 1
+    exec 9>"$state_dir/$channel.lock"
+    flock -x 9 || exit 1
+
+    local previous=0 notification_id
+    if [[ -f "$state_dir/$channel.id" ]]; then
+        read -r previous < "$state_dir/$channel.id"
+    fi
+    [[ "$previous" =~ ^[0-9]+$ ]] || previous=0
+    notification_id=$(notify-send -p -r "$previous" "$@") || exit 1
+    if [[ "$notification_id" =~ ^[0-9]+$ ]]; then
+        printf '%s\n' "$notification_id" > "$state_dir/$channel.id"
+    fi
+)
+
 # Get Volume
 get_volume() {
     if [[ "$(pamixer --get-mute)" == "true" ]]; then
@@ -44,11 +65,11 @@ notify_user() {
     local level="$(pamixer --get-volume)"
 
     if [[ "$muted" == "true" || "$level" -eq 0 ]]; then
-        notify-send -e -h string:x-canonical-private-synchronous:volume_notif \
+        notify_audio volume -e -h string:x-canonical-private-synchronous:volume_notif \
             -h boolean:SWAYNC_BYPASS_DND:true -u low -i "$(get_icon)" \
             " Volume:" " Muted"
     else
-        notify-send -e -h int:value:"$level" -h string:x-canonical-private-synchronous:volume_notif \
+        notify_audio volume -e -h int:value:"$level" -h string:x-canonical-private-synchronous:volume_notif \
             -h boolean:SWAYNC_BYPASS_DND:true -u low -i "$(get_icon)" \
             " Volume Level:" " ${level}%" &&
             "$sDIR/Sounds.sh" --volume
@@ -76,18 +97,18 @@ dec_volume() {
 # Toggle Mute
 toggle_mute() {
 	if [ "$(pamixer --get-mute)" == "false" ]; then
-		pamixer -m && notify-send -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$iDIR/volume-mute.png" " Mute"
+		pamixer -m && notify_audio volume -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$iDIR/volume-mute.png" " Mute"
 	elif [ "$(pamixer --get-mute)" == "true" ]; then
-		pamixer -u && notify-send -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$(get_icon)" " Volume:" " Switched ON"
+		pamixer -u && notify_audio volume -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$(get_icon)" " Volume:" " Switched ON"
 	fi
 }
 
 # Toggle Mic
 toggle_mic() {
 	if [ "$(pamixer --default-source --get-mute)" == "false" ]; then
-		pamixer --default-source -m && notify-send -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$iDIR/microphone-mute.png" " Microphone:" " Switched OFF"
+		pamixer --default-source -m && notify_audio microphone -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$iDIR/microphone-mute.png" " Microphone:" " Switched OFF"
 	elif [ "$(pamixer --default-source --get-mute)" == "true" ]; then
-		pamixer --default-source -u && notify-send -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$iDIR/microphone.png" " Microphone:" " Switched ON"
+		pamixer --default-source -u && notify_audio microphone -e -u low -h boolean:SWAYNC_BYPASS_DND:true -i "$iDIR/microphone.png" " Microphone:" " Switched ON"
 	fi
 }
 # Get Mic Icon
@@ -125,12 +146,12 @@ notify_mic_user() {
 
     if [[ "$muted" == "true" || "$level" -eq 0 ]]; then
         icon="$iDIR/microphone-mute.png"
-        notify-send -e -h "string:x-canonical-private-synchronous:volume_notif" \
+        notify_audio microphone -e -h "string:x-canonical-private-synchronous:microphone_notif" \
             -h boolean:SWAYNC_BYPASS_DND:true -u low -i "$icon" \
             " Mic Level:" " Muted"
     else
         icon="$iDIR/microphone.png"
-        notify-send -e -h int:value:"$level" -h "string:x-canonical-private-synchronous:volume_notif" \
+        notify_audio microphone -e -h int:value:"$level" -h "string:x-canonical-private-synchronous:microphone_notif" \
             -h boolean:SWAYNC_BYPASS_DND:true -u low -i "$icon" \
             " Mic Level:" " ${level}%"
     fi
