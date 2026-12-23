@@ -1,21 +1,36 @@
 #!/usr/bin/env bash
 # /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
 
+# Data format (after the DATA marker):
+#   emoji lines:          <emoji> <search words>
+#   ascii/kaomoji lines:  <face><TAB><search words>   (face may contain spaces)
+
 # Variables
 rofi_theme="$HOME/.config/rofi/config-emoji.rasi"
-msg='** note ** 👀 Click or Return to choose || Ctrl V to Paste'
+msg='** note ** 👀 Click or Return to choose || Ctrl V to Paste || search "ascii" or "kaomoji" for text faces'
+
+rofi_args=(-i -dmenu -p "emoji" -mesg "$msg")
+if [[ -f "$rofi_theme" ]]; then
+  rofi_args+=(-config "$rofi_theme")
+fi
 
 # Check if rofi is already running
 if pidof rofi > /dev/null; then
   pkill rofi
 fi
 
-sed '1,/^# # DATA # #$/d' "$0" | \
-rofi -i -dmenu -mesg "$msg" -config $rofi_theme | \
-awk '{print $1}' | \
-head -n 1 | \
-tr -d '\n' | \
-wl-copy
+selection="$(sed '1,/^# # DATA # #$/d' "$0" | rofi "${rofi_args[@]}")"
+
+# Escape / empty selection: leave clipboard untouched
+[[ -z "$selection" ]] && exit 0
+
+if [[ "$selection" == *$'\t'* ]]; then
+  value="${selection%%$'\t'*}"
+else
+  value="${selection%% *}"
+fi
+
+printf '%s' "$value" | wl-copy
 
 exit
 
@@ -1869,3 +1884,78 @@ ycap  symbol blue-square twitter
 🫧 bubbles soap fun carbonation sparkling
 🪪 identification card document
 🟰 heavy equals sign math
+:)	ascii smile happy
+:-)	ascii smile happy nose
+:D	ascii grin laugh happy big smile
+;)	ascii wink
+:P	ascii tongue playful silly
+:(	ascii sad frown
+:'(	ascii cry tears sad
+:O	ascii surprise shock wow
+:|	ascii neutral meh
+:/	ascii unsure skeptical hmm
+XD	ascii lol laugh
+<3	ascii heart love
+</3	ascii broken heart sad
+B)	ascii cool sunglasses
+>:(	ascii angry mad
+o/	ascii wave hello hi
+\o/	ascii yay celebrate hooray cheer
+^_^	ascii happy smile anime
+^^;	ascii awkward sweat nervous
+-_-	ascii annoyed unamused deadpan
+O_o	ascii confused what huh
+T_T	ascii cry sad tears
+>_<	ascii frustrated argh
+._.	ascii awkward shy quiet
+=^.^=	ascii cat meow
+<(^_^)>	ascii dance happy
+¯\_(ツ)_/¯	kaomoji shrug whatever idk dunno
+(╯°□°）╯︵ ┻━┻	kaomoji table flip angry rage
+┬─┬ノ( º _ ºノ)	kaomoji put table back calm unflip
+(ノಠ益ಠ)ノ彡┻━┻	kaomoji table flip furious rage
+ಠ_ಠ	kaomoji look of disapproval stare judge
+( ͡° ͜ʖ ͡°)	kaomoji lenny face smirk suggestive
+(づ｡◕‿‿◕｡)づ	kaomoji hug cuddle love
+(っ◔◡◔)っ ♥	kaomoji give love heart gift
+ʕ•ᴥ•ʔ	kaomoji bear cute
+(◕‿◕✿)	kaomoji cute happy flower
+(＾▽＾)	kaomoji happy smile joy
+(≧▽≦)	kaomoji excited happy joy
+ヽ(°〇°)ﾉ	kaomoji shock surprise panic
+(｡•́︿•̀｡)	kaomoji sad pout
+(╥﹏╥)	kaomoji cry sad tears
+(ಥ﹏ಥ)	kaomoji cry sob tears
+(¬_¬)	kaomoji suspicious side eye
+(⊙_⊙)	kaomoji stare shocked wide eyes
+(•_•)	kaomoji neutral stare
+( •_•)>⌐■-■	kaomoji deal with it sunglasses cool
+(⌐■_■)	kaomoji cool sunglasses deal with it
+(｀・ω・´)	kaomoji determined serious
+(*^ω^)	kaomoji happy cat mouth
+(=^･ω･^=)	kaomoji cat meow neko
+ฅ^•ﻌ•^ฅ	kaomoji cat paws meow neko
+(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧	kaomoji sparkle magic excited yay
+ヾ(⌐■_■)ノ♪	kaomoji dance music cool
+♪(´ε｀ )	kaomoji sing music whistle
+(￣▽￣)ノ	kaomoji wave hello hi
+(^_^)/	kaomoji wave hello hi
+m(_ _)m	kaomoji bow sorry thanks apologize
+(¬‿¬)	kaomoji smirk sly
+(￣ω￣;)	kaomoji awkward sweat nervous
+(；一_一)	kaomoji annoyed fed up
+(╬ Ò﹏Ó)	kaomoji angry mad furious
+(＃`Д´)	kaomoji angry yell
+(´・ω・`)	kaomoji sad shobon disappointed
+(-_-) zzZ	kaomoji sleep tired zzz
+(°ロ°)☝	kaomoji idea point eureka
+ᕦ(ò_óˇ)ᕤ	kaomoji strong flex muscle
+(ง'̀-'́)ง	kaomoji fight ready punch
+ʘ‿ʘ	kaomoji creepy smile stare
+(ʘ‿ʘ)╯	kaomoji wave creepy
+¯\(°_o)/¯	kaomoji confused shrug
+(◡ ‿ ◡ ✿)	kaomoji content peaceful happy
+(＾• ω •＾)	kaomoji cute cat happy
+✧*｡٩(ˊᗜˋ*)و✧*｡	kaomoji happy excited celebrate
+(っ˘ڡ˘ς)	kaomoji yummy delicious food eat
+( ˘▽˘)っ♨	kaomoji tea coffee hot drink
