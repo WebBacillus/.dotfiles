@@ -2,6 +2,7 @@ anydesk-bin
 bruno-bin
 cli-proxy-api-bin
 cryptomator-bin
+d4m-git
 defuddle
 docker-compose-bin
 doom_ascii
@@ -24,4 +25,3 @@ tor-browser-bin
 ttf-victor-mono
 tuptime
 wallust
-yadmm
