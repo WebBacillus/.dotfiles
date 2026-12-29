@@ -22,7 +22,10 @@ require("UserConfigs/KeyRemap")
 
 -- nwg-displays-managed monitor layout and workspace rules.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
-require("monitors")
+local loaded_monitors, monitor_error = pcall(require, "monitors")
+if not loaded_monitors and not tostring(monitor_error):match("^module 'monitors' not found:") then
+    error(monitor_error, 0)
+end
 require("workspaces")
 require("UserConfigs/MonitorRecovery")
 

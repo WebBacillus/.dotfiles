@@ -9,3 +9,7 @@ report.md
 some_untracked.txt
 staged_unrelated.txt
 unrelated_untracked.txt
+
+# Machine-local desktop state generated at runtime
+/hypr/monitors.lua
+/rofi/.current_wallpaper

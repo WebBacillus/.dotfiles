@@ -19,7 +19,13 @@ else
 		awww-daemon &
 		sleep 1
 	fi
-	awww img "$HOME/.config/rofi/.current_wallpaper" &
+	wallpaper="$HOME/.config/rofi/.current_wallpaper"
+	if [ ! -f "$wallpaper" ]; then
+		wallpaper="$HOME/.config/hypr/wallpaper_effects/.wallpaper_current"
+	fi
+	if [ -f "$wallpaper" ]; then
+		awww img "$wallpaper" &
+	fi
 	sleep 0.1
 	${SCRIPTSDIR}/WallustAwww.sh
 	sleep 0.5
