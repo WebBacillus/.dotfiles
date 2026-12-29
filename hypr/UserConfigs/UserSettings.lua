@@ -7,3 +7,9 @@
 -- NOTE: some settings are in ~/.config/hypr/UserConfigs/UserDecorAnimations.conf
 --
 -- Look on ~/.config/hypr/configs/SystemSettings.conf to know how to modify this
+
+hl.config({
+    misc = {
+        key_press_enables_dpms = true,
+    },
+})
