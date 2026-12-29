@@ -6,7 +6,7 @@ Personal dotfiles for EndeavourOS/Hyprland. Most top-level directories are inten
 
 - `~/.config/hypr` currently resolves to this repo's `hypr/`; editing `hypr/*` affects the live Hyprland config.
 - `waybar/config` and `waybar/style.css` are symlinks to the active preset; currently `configs/[TOP] Default Laptop` and `style/[Light] Obsidian Glow.css`.
-- Neovim config lives in `astronvim_v6/` (`init.lua`, `lua/lazy_setup.lua`, `lua/plugins/`); `astronvim_v5/` is an older template, and there is no root `nvim/` directory.
+- Neovim config lives in `astronvim_v6/` (`init.lua`, `lua/lazy_setup.lua`, `lua/plugins/`); there is no root `nvim/` directory.
 
 ## Shell
 
