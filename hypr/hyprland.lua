@@ -19,6 +19,7 @@ require("UserConfigs/UserAnimations")
 require("UserConfigs/UserKeybinds")
 require("UserConfigs/UserSettings")
 require("UserConfigs/KeyRemap")
+require("UserConfigs/GameKeys")
 
 -- nwg-displays-managed monitor layout and workspace rules.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
