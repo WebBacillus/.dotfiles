@@ -12,6 +12,24 @@ return {
 
   -- == Examples of Overriding Plugins ==
 
+  {
+    "AstroNvim/astrocore",
+    opts = function(_, opts)
+      local diffopt = opts.options.opt.diffopt
+      -- AstroNvim 6 appends list entries to Neovim 0.13's diffopt map.
+      -- Normalize that mixed table before AstroCore applies options and mappings.
+      if type(diffopt) == "table" and #diffopt > 0 and not vim.islist(diffopt) then
+        for _, flag in ipairs(diffopt) do
+          local name, value = flag:match "^([^:]+):(.+)$"
+          diffopt[name or flag] = value or true
+        end
+        for i = #diffopt, 1, -1 do
+          diffopt[i] = nil
+        end
+      end
+    end,
+  },
+
   -- customize dashboard options
   {
     "folke/snacks.nvim",
