@@ -1,0 +1,88 @@
+{
+  "exclusionRules": [
+    {
+      "passKeys": "",
+      "pattern": "https?://mail.google.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://en.key-test.ru/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://colab.research.google.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://leetcode.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://www.mathway.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://www.sooplive.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://elective.cedt.community/*"
+    },
+    {
+      "passKeys": "f",
+      "pattern": "https?://www.twitch.tv/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://play.typeracer.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://127.0.0.1:5500/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://webbacillus.github.io/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://nitmx.udemy.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://vim-adventures.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://www.vimgenius.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://localhost:3000/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://www.youtube.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://calendar.google.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://www.tldraw.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://gemini.google.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://docs.google.com/*"
+    }
+  ],
+  "keyMappings": "unmap e\nunmap t\nunmap <c-e>",
+  "newTabDestination": "browserNewTabPage",
+  "scrollStepSize": 150,
+  "settingsVersion": "2.4.2"
+}
