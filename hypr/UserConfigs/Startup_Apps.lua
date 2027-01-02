@@ -9,4 +9,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hypridle.service")
     -- Discord autostart disabled; using Vesktop instead.
     hl.exec_cmd("sh -c 'sleep 1; awww img \"$HOME/.config/hypr/wallpaper_effects/.wallpaper_current\"'")
+    -- Mirror swaync DND onto Discord/Vesktop audio (DND only hides popups).
+    hl.exec_cmd("$HOME/.config/hypr/UserScripts/DndMuteDiscord.sh")
 end)
