@@ -6,6 +6,8 @@ return {
     cmd = { "Obsidian" },
     ft = "markdown",
     opts = {
+      -- render-markdown.nvim handles rendering; obsidian's auto-detection misses it when it lazy-loads later
+      ui = { enable = false },
       workspaces = {
         {
           name = "Obsidian",
