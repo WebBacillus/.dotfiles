@@ -7,7 +7,6 @@ hl.on("hyprland.start", function()
     -- LockScreen.sh delegates to loginctl; hypridle handles the session-lock
     -- signal and starts hyprlock.
     hl.exec_cmd("systemctl --user start hypridle.service")
-    hl.exec_cmd("discord &")
+    -- Discord autostart disabled; using Vesktop instead.
     hl.exec_cmd("sh -c 'sleep 1; awww img \"$HOME/.config/hypr/wallpaper_effects/.wallpaper_current\"'")
-    hl.exec_cmd("ABDownloadManager &")
 end)
