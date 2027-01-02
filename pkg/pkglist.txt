@@ -266,6 +266,7 @@ smartmontools
 sof-firmware
 solaar
 sops
+sshfs
 steam
 sudo
 sunshine
